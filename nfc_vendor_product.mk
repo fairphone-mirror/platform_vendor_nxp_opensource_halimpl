@@ -3,6 +3,10 @@ ifeq ($(call is-board-platform-in-list, pineapple blair pitti volcano),true)
 TARGET_USES_NQ_NFC := true
 endif
 
+ifeq ($(strip $(BOARD_USES_SAMSUNG_NFC)),true)
+    TARGET_USES_NQ_NFC := false
+endif
+
 NQ_VENDOR_NFC := android.hardware.nqnfc-service.nxp
 NQ_VENDOR_NFC += nfc_nci.nqx.default.hw
 
